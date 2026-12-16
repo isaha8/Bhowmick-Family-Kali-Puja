@@ -17,6 +17,9 @@ section{padding:70px 18px;text-align:center;border-top:1px solid #d9ad5c22}.wrap
 <body class="lock">
 <div id="intro"><div class="darshan-reveal" aria-hidden="true"><img src="maa-kali-main.jpg" alt=""></div><div class="curtain-panel curtain-left" aria-hidden="true"></div><div class="curtain-panel curtain-right" aria-hidden="true"></div><div class="intro-card"><img src="family-photo.png" alt="Bhowmick family photograph"><div class="intro-kicker">A sacred invitation from</div><h1>Bhowmick Family</h1><p>With devotion, faith and the blessings of Maa Kali,<br>you are warmly invited.</p><button class="btn" id="openBtn">🪔 Tap to Open Invitation</button><p style="font:10px Arial;letter-spacing:.1em;color:#e7c98f;margin-top:16px">SOUND WILL BEGIN AFTER YOU OPEN</p></div></div>
 <button id="soundBtn" aria-label="Toggle devotional sound">♫ Sound Off</button>
+  <audio id="bgAudio" loop preload="auto">
+    <source src="tara-maa.mp3" type="audio/mpeg">
+</audio>
 <header class="hero" id="top"><div class="frame"><img class="hero-img" src="family-photo.png" alt="Bhowmick family photograph"><div class="hero-copy"><div class="kicker">With the divine blessings of Maa</div><h1>Jai Maa Kali</h1><div class="subtitle">BHOWMICK FAMILY KALI PUJA 2027</div><a class="btn" href="#invitation">View Invitation</a></div></div></header>
 <main id="invitation">
 <section><div class="wrap"><div class="diya">🪔</div><div class="eyebrow">শুভ শ্যামা পূজা · Shubho Shyama Puja</div><h2>By the divine grace of Maa Kali</h2><p>With immense devotion, we warmly invite you and your family to join us in seeking the blessings of Maa Kali. Your gracious presence will make this sacred occasion more special.</p><div class="goldline"></div><div class="names">Sree Arun Bhowmick<br>&amp; Abhijeet Bhowmick (Rony)</div><p>request the pleasure of your company</p></div></section>
@@ -28,10 +31,25 @@ section{padding:70px 18px;text-align:center;border-top:1px solid #d9ad5c22}.wrap
 </main><footer><div class="diya">🪔</div><p style="color:#e9c58a">With devotion · With faith · With love</p><div class="eyebrow">Bhowmick Family Kali Puja</div><h2 style="color:var(--gold)">Jai Maa Kali</h2><a class="btn" href="#top">Back to Top ↑</a></footer>
 <script>
 // Original synthesized bell-and-drone ambience. Browsers require a visitor gesture before audio can start.
-let audioCtx=null,master=null,soundOn=false,bellTimer=null;
-function startSound(){if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=.12;master.connect(audioCtx.destination)}if(audioCtx.state==='suspended')audioCtx.resume();soundOn=true;document.getElementById('soundBtn').textContent='♫ Sound On';playBell();bellTimer=setInterval(playBell,5200)}
-function stopSound(){soundOn=false;if(bellTimer)clearInterval(bellTimer);if(master)master.gain.setTargetAtTime(0,audioCtx.currentTime,.15);document.getElementById('soundBtn').textContent='♫ Sound Off'}
-function playBell(){if(!audioCtx||!soundOn)return;master.gain.setTargetAtTime(.12,audioCtx.currentTime,.3);[523.25,659.25,783.99].forEach((f,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.11/(i+1),audioCtx.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+2.7);o.connect(g);g.connect(master);o.start();o.stop(audioCtx.currentTime+2.8)});let drone=audioCtx.createOscillator(),dg=audioCtx.createGain();drone.type='sine';drone.frequency.value=110;dg.gain.setValueAtTime(.0001,audioCtx.currentTime);dg.gain.linearRampToValueAtTime(.025,audioCtx.currentTime+.5);dg.gain.linearRampToValueAtTime(.0001,audioCtx.currentTime+4);drone.connect(dg);dg.connect(master);drone.start();drone.stop(audioCtx.currentTime+4)}
+//let audioCtx=null,master=null,soundOn=false,bellTimer=null;
+//function startSound(){if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();master=audioCtx.createGain();master.gain.value=.12;master.connect(audioCtx.destination)}if(audioCtx.state==='suspended')audioCtx.resume();soundOn=true;document.getElementById('soundBtn').textContent='♫ Sound On';playBell();bellTimer=setInterval(playBell,5200)}
+//function stopSound(){soundOn=false;if(bellTimer)clearInterval(bellTimer);if(master)master.gain.setTargetAtTime(0,audioCtx.currentTime,.15);document.getElementById('soundBtn').textContent='♫ Sound Off'}
+//function playBell(){if(!audioCtx||!soundOn)return;master.gain.setTargetAtTime(.12,audioCtx.currentTime,.3);[523.25,659.25,783.99].forEach((f,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.11/(i+1),audioCtx.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+2.7);o.connect(g);g.connect(master);o.start();o.stop(audioCtx.currentTime+2.8)});let drone=audioCtx.createOscillator(),dg=audioCtx.createGain();drone.type='sine';drone.frequency.value=110;dg.gain.setValueAtTime(.0001,audioCtx.currentTime);dg.gain.linearRampToValueAtTime(.025,audioCtx.currentTime+.5);dg.gain.linearRampToValueAtTime(.0001,audioCtx.currentTime+4);drone.connect(dg);dg.connect(master);drone.start();drone.stop(audioCtx.currentTime+4)}
+  let soundOn = false;
+const bgAudio = document.getElementById('bgAudio');
+
+function startSound() {
+    bgAudio.play().catch(err => console.log(err));
+    soundOn = true;
+    document.getElementById('soundBtn').textContent = '♫ Sound On';
+}
+
+function stopSound() {
+    bgAudio.pause();
+    bgAudio.currentTime = 0;
+    soundOn = false;
+    document.getElementById('soundBtn').textContent = '♫ Sound Off';
+}
 document.getElementById('openBtn').addEventListener('click',()=>{const intro=document.getElementById('intro');if(intro.classList.contains('opening'))return;intro.classList.add('opening');document.body.classList.remove('lock');startSound();window.setTimeout(()=>intro.classList.add('hide'),3500);window.setTimeout(()=>intro.remove(),4150);});document.getElementById('soundBtn').addEventListener('click',()=>{if(soundOn)stopSound();else startSound()});
 const target=new Date('2027-01-06T19:00:00+05:30').getTime();function tick(){let d=target-Date.now();if(d<0)d=0;document.getElementById('days').textContent=Math.floor(d/86400000);document.getElementById('hours').textContent=Math.floor(d%86400000/3600000);document.getElementById('minutes').textContent=Math.floor(d%3600000/60000);document.getElementById('seconds').textContent=Math.floor(d%60000/1000)}tick();setInterval(tick,1000);
 // Scratch layer
