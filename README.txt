@@ -1,13 +1,24 @@
-BHOWMICK FAMILY KALI PUJA — FINAL TYPOGRAPHY & SPACING UPDATE
+BHOWMICK FAMILY KALI PUJA WEBSITE – GALLERY UPDATE
 
-Updates:
-- Increased the size of “With the divine blessings of Maa”.
-- Added a gold decorative divider immediately before “View Invitation”.
-- Reduced the vertical gap between “View Invitation” and “Shubho Shyama Puja”.
-- Increased the size of “শুভ শ্যামা পূজা · Shubho Shyama Puja”.
-- Organisers displayed on separate centred lines: Sree Arun Bhowmick / & / Abhijit Bhowmick (Rony).
-- Updated venue everywhere to: Swapnalaya P-75 Basunagar Gate-3 Madhyamgram Kolkata-700129.
-- Reduced surrounding spacing for a more compact layout.
+This update adds the three newly supplied photographs to the existing gallery.
+All previous layout and invitation corrections are retained:
+- Family photo remains centred in the opening screen.
+- Maa Kali reveal sequence and existing devotional MP3 player are retained.
+- RSVP and Share Invitation sections remain removed.
+- Updated puja title, names, date and address are retained.
 
-Upload all files directly to the ROOT of the GitHub repository and replace existing files.
-Keep your existing tara-maa.mp3 in the same root folder as index.html; this ZIP does not include that audio file.
+HOW TO UPDATE GITHUB PAGES
+1. Download and extract this ZIP.
+2. Open your GitHub repository:
+   https://github.com/isaha8/Bhowmick-Family-Kali-Puja
+3. Upload all files from this ZIP directly into the repository root.
+4. Choose to replace existing files when GitHub asks.
+5. Do NOT delete your existing tara-maa.mp3 file from the repository.
+   The website's audio player still refers to tara-maa.mp3.
+6. Commit the changes and wait for GitHub Pages deployment.
+
+Published website:
+https://isaha8.github.io/Bhowmick-Family-Kali-Puja/
+
+If the old version remains visible after deployment, refresh the page or open it
+in a private/incognito browser tab.
